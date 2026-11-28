@@ -50,7 +50,12 @@ class PropertyController extends Controller
                 'rooms' => fn ($query) => $query
                     ->where('status', config('ekost.room_active_status', 'active')),
             ])
-            ->where('slug', $property)
+            ->where(function ($query) use ($property) {
+                $query->where('slug', $property);
+                if (is_numeric($property)) {
+                    $query->orWhere('id', (int) $property);
+                }
+            })
             ->firstOrFail();
 
         foreach ($property->rooms as $room) {

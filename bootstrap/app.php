@@ -26,28 +26,30 @@ return Application::configure(basePath: dirname(__DIR__))
         );
 
         $exceptions->render(function (\Throwable $exception, Request $request) {
-        // Keep API/JSON responses in their normal JSON format.
-        if ($request->is('api/*') || $request->expectsJson()) {
-            return null;
-        }
+            // API/JSON requests are handled by Laravel's standard JSON renderer.
+            if ($request->is('api/*') || $request->expectsJson()) {
+                return null;
+            }
 
-        // Laravel's validation/authentication redirects should retain their native behavior.
-        if ($exception instanceof \Illuminate\Validation\ValidationException
-            || $exception instanceof \Illuminate\Authentication\AuthenticationException) {
-            return null;
-        }
+            // Preserve native validation and authentication handling.
+            if ($exception instanceof \Illuminate\Validation\ValidationException
+                || $exception instanceof \Illuminate\Authentication\AuthenticationException) {
+                return null;
+            }
 
-        $status = $exception instanceof HttpExceptionInterface
-            ? $exception->getStatusCode()
-            : 500;
+            // Only render the custom page for known HTTP exceptions. Do not turn
+            // arbitrary exceptions (database, PHP, view, etc.) into fake HTTP errors.
+            if (! $exception instanceof HttpExceptionInterface) {
+                return null;
+            }
 
-        // Render friendly pages for common client/server HTTP failures.
-        $supportedStatuses = [400, 401, 403, 404, 405, 419, 429, 500, 502, 503, 504];
-        if (! in_array($status, $supportedStatuses, true)) {
-            return null;
-        }
+            $status = $exception->getStatusCode();
+            $supportedStatuses = [400, 401, 403, 404, 405, 419, 429, 500, 502, 503, 504];
+            if (! in_array($status, $supportedStatuses, true)) {
+                return null;
+            }
 
-        return response()->view('errors.http', ['status' => $status], $status);
+            return response()->view('errors.http', ['status' => $status], $status);
         });
     })
     ->create();

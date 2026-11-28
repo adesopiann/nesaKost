@@ -33,6 +33,8 @@ class DatabaseSeeder extends Seeder
             $now = now();
             $today = Carbon::today();
             $password = Hash::make('password123');
+            // Satu foto demo digunakan untuk semua cabang dan kamar. Simpan pada storage/app/public/demo/demo-kost.jpg.
+            $demoImagePath = 'demo/demo-kost.jpg';
 
             /*
              * 1. AKUN
@@ -200,7 +202,7 @@ class DatabaseSeeder extends Seeder
                     'latitude' => $definition['latitude'],
                     'longitude' => $definition['longitude'],
                     'gender_type' => $definition['gender_type'],
-                    'image_path' => null,
+                    'image_path' => $demoImagePath,
                     'status' => $definition['status'],
                     'created_at' => $now,
                     'updated_at' => $now,
@@ -261,8 +263,8 @@ class DatabaseSeeder extends Seeder
 
             /*
              * 5. KAMAR + PIVOT FASILITAS
-             * image_path dibiarkan null karena arsip proyek tidak menyertakan
-             * file gambar demo. Pengelola dapat mengunggah gambar dari UI.
+             * Semua kamar menggunakan foto demo yang sama, dengan path yang
+             * dikonfigurasi pada $demoImagePath di bagian awal seeder.
              */
             $roomDefinitions = [
                 ['branch' => 0, 'code' => 'A-101', 'type' => 'Single', 'price' => 900000, 'status' => 'active'],
@@ -292,7 +294,7 @@ class DatabaseSeeder extends Seeder
                     'branch_dorm_id' => $branches[$definition['branch']],
                     'type' => $definition['type'],
                     'monthly_price' => $definition['price'],
-                    'image_path' => null,
+                    'image_path' => $demoImagePath,
                     'description' => "Kamar {$definition['type']} {$definition['code']} dengan fasilitas yang nyaman untuk penghuni.",
                     'status' => $definition['status'],
                     'created_at' => $now,
