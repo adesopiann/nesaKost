@@ -60,7 +60,7 @@
                 @endforeach
             @else
                 {{-- MENU GUEST --}}
-                <a href="{{ route('guest.home') }}#cari"
+                <a href="{{ route('guest.home') }}"
                     class="text-sm font-medium text-slate-600 transition hover:text-blue-900">
                     Cari Kost
                 </a>

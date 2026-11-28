@@ -42,16 +42,17 @@
             </div>
         </div>
 
-        <div class="hidden h-11 items-center gap-3 rounded-xl border border-slate-100 px-3 sm:flex">
+        <a href="{{ route('owner.profil.index') }}" title="Profil saya" aria-label="Buka profil saya"
+            class="hidden h-11 items-center gap-3 rounded-xl border border-slate-100 px-3 transition hover:bg-slate-50 sm:flex">
             <div class="flex h-8 w-8 items-center justify-center rounded-full bg-[#1D4E80] text-white">
                 <i data-feather="user" class="h-4 w-4"></i>
             </div>
-            <div class="max-w-[140px]">
+            <div class="max-w-[140px] text-left">
                 <p class="truncate text-[13px] font-semibold leading-5 text-slate-800">
                     {{ auth()->user()->fname ?? 'owner' }} {{ auth()->user()->lname ?? '' }}</p>
                 <p class="text-[11px] leading-4 text-slate-500">owner</p>
             </div>
-        </div>
+        </a>
 
         <form id="logout-form" method="POST" action="{{ route('logout') }}"
             data-confirm-modal
