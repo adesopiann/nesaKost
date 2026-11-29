@@ -165,7 +165,7 @@
                                 'Atur tipe kamar, harga sewa, deskripsi, fasilitas, foto, dan status ketersediaan.',
                         ],
                         [
-                            'icon' => 'calendar-check',
+                            'icon' => 'calendar',
                             'title' => 'Booking penyewa',
                             'description' => 'Lihat informasi pemesanan kamar yang masuk melalui platform nesaKost.',
                         ],
@@ -175,7 +175,7 @@
                             'description' => 'Akses informasi penyewa dan keterkaitannya dengan kamar serta masa sewa.',
                         ],
                         [
-                            'icon' => 'wallet',
+                            'icon' => 'credit-card',
                             'title' => 'Pemantauan pembayaran',
                             'description' => 'Periksa informasi pembayaran yang berkaitan dengan transaksi penyewaan.',
                         ],

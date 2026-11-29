@@ -115,6 +115,7 @@ class DatabaseSeeder extends Seeder
             foreach ($tenantProfiles as $email => [$profession, $emergencyName, $emergencyNumber]) {
                 $tenantIds[$email] = DB::table('tenants')->insertGetId([
                     'user_id' => $userIds[$email],
+                    'public_id' => (string) Str::uuid(),
                     'profession' => $profession,
                     'emergency_name' => $emergencyName,
                     'emergency_number' => $emergencyNumber,

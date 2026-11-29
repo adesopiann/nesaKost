@@ -44,7 +44,7 @@
                         class="group rounded-2xl border border-slate-200 p-5 transition hover:-translate-y-0.5 hover:border-[#315F96] hover:bg-blue-50/50 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-300 sm:p-6">
                         <span
                             class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-[#315F96] group-hover:bg-[#315F96] group-hover:text-white"><i
-                                data-feather="building" class="h-6 w-6"></i></span>
+                                data-feather="home" class="h-6 w-6"></i></span>
                         <h2 class="mt-5 text-lg font-bold text-slate-900">Saya Pemilik Kos</h2>
                         <p class="mt-2 text-sm leading-6 text-slate-500">Daftarkan properti dan kelola cabang, kamar, serta
                             operasional sewa.</p>

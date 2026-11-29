@@ -52,7 +52,7 @@
                     ['label' => 'Penyewa Aktif', 'value' => $stats['active_tenants'], 'entity' => 'penyewa saat ini', 'icon' => 'user-check'],
                     ['label' => 'Total Penyewa Historis', 'value' => $stats['tenants'], 'entity' => 'penyewa unik', 'icon' => 'users'],
                     ['label' => 'Booking Menunggu Pembayaran', 'value' => $stats['pending_bookings'], 'entity' => 'booking', 'icon' => 'clock'],
-                    ['label' => 'Kamar Aktif', 'value' => $stats['active_rooms'], 'entity' => 'kamar', 'icon' => 'door-open'],
+                    ['label' => 'Kamar Aktif', 'value' => $stats['active_rooms'], 'entity' => 'kamar', 'icon' => 'box'],
                 ];
             @endphp
             @foreach ($statCards as $card)

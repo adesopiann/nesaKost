@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Owner\DashboardController;
 use App\Http\Controllers\Owner\ProfileController as OwnerProfileController;
-use App\Http\Controllers\Owner\BookingController as OwnerBookingiyaController;
+use App\Http\Controllers\Owner\BookingController as OwnerBookingController;
 use App\Http\Controllers\Owner\BranchDormController;
 use App\Http\Controllers\Owner\RoomController;
 use App\Http\Controllers\Owner\TransactionController;
@@ -88,13 +88,13 @@ Route::middleware('auth')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])
             ->name('dashboard');
 
-        Route::get('/profil', [\App\Http\Controllers\Owner\ProfileController::class, 'index'])->name('profil.index');
-        Route::put('/profil', [\App\Http\Controllers\Owner\ProfileController::class, 'update'])->name('profil.update');
-        Route::post('/profil/email/send', [\App\Http\Controllers\Owner\ProfileController::class, 'sendEmailOtp'])->middleware('throttle:5,1')->name('profil.email.send');
-        Route::post('/profil/email/verify', [\App\Http\Controllers\Owner\ProfileController::class, 'verifyEmail'])->middleware('throttle:5,1')->name('profil.email.verify');
-        Route::post('/profil/email/resend', [\App\Http\Controllers\Owner\ProfileController::class, 'resendEmailOtp'])->middleware('throttle:5,1')->name('profil.email.resend');
-        Route::delete('/profil/email/cancel', [\App\Http\Controllers\Owner\ProfileController::class, 'cancelEmailChange'])->name('profil.email.cancel');
-        Route::put('/profil/password', [\App\Http\Controllers\Owner\ProfileController::class, 'updatePassword'])->middleware('throttle:5,1')->name('profil.password.update');
+        Route::get('/profil', [OwnerProfileController::class, 'index'])->name('profil.index');
+        Route::put('/profil', [OwnerProfileController::class, 'update'])->name('profil.update');
+        Route::post('/profil/email/send', [OwnerProfileController::class, 'sendEmailOtp'])->middleware('throttle:5,1')->name('profil.email.send');
+        Route::post('/profil/email/verify', [OwnerProfileController::class, 'verifyEmail'])->middleware('throttle:5,1')->name('profil.email.verify');
+        Route::post('/profil/email/resend', [OwnerProfileController::class, 'resendEmailOtp'])->middleware('throttle:5,1')->name('profil.email.resend');
+        Route::delete('/profil/email/cancel', [OwnerProfileController::class, 'cancelEmailChange'])->name('profil.email.cancel');
+        Route::put('/profil/password', [OwnerProfileController::class, 'updatePassword'])->middleware('throttle:5,1')->name('profil.password.update');
 
         Route::get('/notifications', [OwnerNotificationController::class, 'index'])->name('notifications.index');
         Route::get('/notifications/{notificationId}/open', [OwnerNotificationController::class, 'open'])->name('notifications.open');
