@@ -198,6 +198,8 @@ class DatabaseSeeder extends Seeder
                 $branchId = DB::table('branch_dorm')->insertGetId([
                     'owner_id' => $ownerId,
                     'name' => $definition['name'],
+                    // Slug demo dibuat deterministik dan unik berdasarkan urutan definisi.
+                    'slug' => (Str::slug($definition['name']) ?: 'kost') . '-' . ($index + 1),
                     'address' => $definition['address'],
                     'latitude' => $definition['latitude'],
                     'longitude' => $definition['longitude'],

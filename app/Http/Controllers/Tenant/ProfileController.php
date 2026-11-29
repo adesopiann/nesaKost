@@ -67,11 +67,12 @@ class ProfileController extends Controller
     {
         $data = $request->validate([
             'current_password' => ['required', 'string'],
-            'password' => ['required', 'string', 'min:8', 'confirmed', 'different:current_password'],
+            'password' => ['required', 'string', 'min:8', 'confirmed', 'different:current_password', 'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z\\d]).+$/'],
         ], [
             'current_password.required' => 'Masukkan password saat ini.',
             'password.required' => 'Masukkan password baru.',
             'password.min' => 'Password baru minimal 8 karakter.',
+            'password.regex' => 'Password harus mengandung huruf besar, huruf kecil, angka, dan simbol (karakter khusus).',
             'password.confirmed' => 'Konfirmasi password baru tidak cocok.',
             'password.different' => 'Password baru harus berbeda dari password saat ini.',
         ]);

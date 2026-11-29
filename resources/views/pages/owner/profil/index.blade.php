@@ -153,7 +153,7 @@
                 <div class="relative"><input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 pr-12 text-sm">
                     <button type="button" data-password-toggle="password" aria-label="Tampilkan password baru" aria-pressed="false" class="absolute inset-y-0 right-3 flex items-center text-slate-500 hover:text-blue-900"><i data-password-icon data-feather="eye" class="h-4 w-4"></i></button>
                 </div>
-                <p class="mt-1 text-xs text-slate-500">Minimal 8 karakter.</p>
+                <p class="mt-1 text-xs text-slate-500">Password harus memenuhi seluruh ketentuan berikut:</p><ul data-password-checklist class="mt-2 space-y-1 text-xs text-slate-500"><li data-rule="length" class="flex items-center gap-2"><span data-rule-icon class="inline-flex h-4 w-4 items-center justify-center rounded-full border text-[10px]">○</span><span>Minimal 8 karakter</span></li><li data-rule="uppercase" class="flex items-center gap-2"><span data-rule-icon class="inline-flex h-4 w-4 items-center justify-center rounded-full border text-[10px]">○</span><span>Minimal 1 huruf besar (A–Z)</span></li><li data-rule="lowercase" class="flex items-center gap-2"><span data-rule-icon class="inline-flex h-4 w-4 items-center justify-center rounded-full border text-[10px]">○</span><span>Minimal 1 huruf kecil (a–z)</span></li><li data-rule="number" class="flex items-center gap-2"><span data-rule-icon class="inline-flex h-4 w-4 items-center justify-center rounded-full border text-[10px]">○</span><span>Minimal 1 angka (0–9)</span></li><li data-rule="symbol" class="flex items-center gap-2"><span data-rule-icon class="inline-flex h-4 w-4 items-center justify-center rounded-full border text-[10px]">○</span><span>Minimal 1 simbol / karakter khusus</span></li></ul>
                 @error('password')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
             </div>
             <div>
@@ -174,6 +174,33 @@
 @push('scripts')
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    const passwordInput = document.getElementById('password');
+    const checklist = document.querySelector('[data-password-checklist]');
+    if (passwordInput && checklist) {
+        const updateChecklist = () => {
+            const password = passwordInput.value;
+            const rules = {
+                length: password.length >= 8,
+                uppercase: /[A-Z]/.test(password),
+                lowercase: /[a-z]/.test(password),
+                number: /[0-9]/.test(password),
+                symbol: /[^A-Za-z0-9]/.test(password)
+            };
+            Object.entries(rules).forEach(([key, passed]) => {
+                const item = checklist.querySelector('[data-rule="' + key + '"]');
+                const icon = item.querySelector('[data-rule-icon]');
+                item.classList.toggle('text-emerald-700', passed);
+                item.classList.toggle('text-slate-500', !passed);
+                icon.textContent = passed ? '✓' : '○';
+                icon.classList.toggle('border-emerald-500', passed);
+                icon.classList.toggle('bg-emerald-50', passed);
+                icon.classList.toggle('border-slate-300', !passed);
+            });
+        };
+        passwordInput.addEventListener('input', updateChecklist);
+        updateChecklist();
+    }
+
     const fields = document.querySelectorAll('.profile-field');
     const editButton = document.getElementById('edit-profile');
     const saveButton = document.getElementById('save-profile');
