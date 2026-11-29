@@ -48,6 +48,11 @@ class BranchDorm extends Model
         return $this->hasMany(Room::class, 'branch_dorm_id');
     }
 
+    public function images(): HasMany
+    {
+        return $this->hasMany(BranchImage::class, 'branch_dorm_id');
+    }
+
     public function housemaids(): BelongsToMany
     {
         return $this->belongsToMany(Housemaid::class, 'housemaid_branch', 'branch_dorm_id', 'housemaid_id');

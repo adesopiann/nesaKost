@@ -225,6 +225,17 @@ class DatabaseSeeder extends Seeder
                     ]);
                 }
 
+                // Galeri demo cabang: 4 foto tambahan, menggunakan gambar demo yang sama.
+                for ($galleryIndex = 1; $galleryIndex <= 4; $galleryIndex++) {
+                    DB::table('branch_images')->insert([
+                        'branch_dorm_id' => $branchId,
+                        'image_path' => $demoImagePath,
+                        'is_primary' => false,
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ]);
+                }
+
                 $branches[$index] = $branchId;
             }
 

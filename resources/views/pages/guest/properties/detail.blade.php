@@ -39,17 +39,75 @@
                 </span>
             </div>
 
-            {{-- FOTO PROPERTI --}}
-            <div data-property-gallery class="mt-8 overflow-hidden rounded-2xl bg-white">
-                @if ($property->image_path)
-                    <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($property->image_path) }}"
-                        alt="{{ $property->name }}" class="max-h-[450px] w-full object-cover">
+            {{-- GALERI PROPERTI --}}
+            @php
+                $branchGalleryImages = collect();
+                if ($property->image_path) {
+                    $branchGalleryImages->push($property->image_path);
+                }
+                foreach ($property->images as $branchImage) {
+                    if ($branchImage->image_path) {
+                        $branchGalleryImages->push($branchImage->image_path);
+                    }
+                }
+                $branchGalleryImages = $branchGalleryImages->values();
+                $branchGalleryUrls = $branchGalleryImages->map(fn ($path) => \Illuminate\Support\Facades\Storage::disk('public')->url($path))->values();
+            @endphp
+
+            <div data-property-gallery class="mt-8 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:p-6">
+                <div class="mb-4 flex items-center justify-between">
+                    <h2 class="text-lg font-semibold text-slate-900">Foto Properti</h2>
+                    <span class="text-sm text-slate-500">{{ $branchGalleryImages->count() }} foto</span>
+                </div>
+
+                @if ($branchGalleryUrls->isNotEmpty())
+                    <div class="grid gap-3 md:grid-cols-[1.55fr_1fr]" data-branch-gallery-grid>
+                        <button type="button" data-branch-gallery-open="0" aria-label="Buka foto utama"
+                            class="group relative min-h-[260px] overflow-hidden rounded-xl bg-slate-100 md:min-h-[430px]">
+                            <img src="{{ $branchGalleryUrls[0] }}" alt="Foto utama {{ $property->name }}"
+                                class="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" loading="lazy">
+                            <span class="absolute bottom-3 left-3 rounded-full bg-slate-900/75 px-3 py-1.5 text-xs font-medium text-white">Foto utama</span>
+                        </button>
+
+                        @if ($branchGalleryUrls->count() > 1)
+                            <button type="button" data-branch-gallery-open="1" aria-label="Buka galeri foto tambahan"
+                                class="group relative min-h-[260px] overflow-hidden rounded-xl bg-slate-100 md:min-h-[430px]">
+                                <div class="grid h-full grid-cols-2 grid-rows-2 gap-1.5">
+                                    @for ($thumbIndex = 1; $thumbIndex <= min(4, $branchGalleryUrls->count() - 1); $thumbIndex++)
+                                        <div class="relative min-h-[130px] overflow-hidden">
+                                            <img src="{{ $branchGalleryUrls[$thumbIndex] }}" alt="Foto tambahan {{ $thumbIndex }}"
+                                                class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" loading="lazy">
+                                        </div>
+                                    @endfor
+                                </div>
+                                <span class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/55 text-center text-white transition group-hover:bg-slate-950/65">
+                                    <span class="text-base font-semibold">Lihat foto lainnya</span>
+                                    <span class="mt-1 text-sm">{{ $branchGalleryUrls->count() - 1 }} foto tambahan</span>
+                                </span>
+                            </button>
+                        @else
+                            <div class="flex min-h-[260px] items-center justify-center rounded-xl bg-slate-100 text-sm text-slate-400 md:min-h-[430px]">
+                                Belum ada foto tambahan
+                            </div>
+                        @endif
+                    </div>
                 @else
-                    <div class="flex h-72 items-center justify-center text-slate-400">
+                    <div class="flex h-72 items-center justify-center rounded-xl bg-slate-100 text-slate-400">
                         Foto properti belum tersedia
                     </div>
                 @endif
             </div>
+
+            {{-- LIGHTBOX GALERI CABANG --}}
+            @if ($branchGalleryUrls->isNotEmpty())
+                <div id="branch-gallery-lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/95 p-4" role="dialog" aria-modal="true" aria-label="Galeri {{ $property->name }}">
+                    <button type="button" id="branch-gallery-close" class="absolute right-4 top-4 z-10 rounded-full bg-white/10 px-4 py-2 text-sm font-medium text-white hover:bg-white/20" aria-label="Tutup galeri">Tutup ✕</button>
+                    <button type="button" id="branch-gallery-prev" class="absolute left-3 top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-2xl text-white hover:bg-white/20 md:left-6" aria-label="Foto sebelumnya">‹</button>
+                    <img id="branch-gallery-lightbox-image" src="" alt="Foto properti" class="max-h-[85vh] max-w-[85vw] rounded-xl object-contain">
+                    <button type="button" id="branch-gallery-next" class="absolute right-3 top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-2xl text-white hover:bg-white/20 md:right-6" aria-label="Foto berikutnya">›</button>
+                    <div id="branch-gallery-counter" class="absolute bottom-5 text-sm font-medium text-white/80"></div>
+                </div>
+            @endif
 
             {{-- FASILITAS UMUM --}}
             <div data-property-section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 md:p-8">
@@ -283,6 +341,63 @@
 
             });
         </script>
+    @endif
+
+    @if ($branchGalleryUrls->isNotEmpty())
+        @push('scripts')
+            <script>
+                document.addEventListener('DOMContentLoaded', function () {
+                    const images = @json($branchGalleryUrls);
+                    const lightbox = document.getElementById('branch-gallery-lightbox');
+                    const lightboxImage = document.getElementById('branch-gallery-lightbox-image');
+                    const counter = document.getElementById('branch-gallery-counter');
+                    const closeButton = document.getElementById('branch-gallery-close');
+                    const prevButton = document.getElementById('branch-gallery-prev');
+                    const nextButton = document.getElementById('branch-gallery-next');
+                    if (!lightbox || !lightboxImage || !images.length) return;
+
+                    let currentIndex = 0;
+                    let lastFocusedElement = null;
+
+                    function renderImage() {
+                        lightboxImage.src = images[currentIndex];
+                        lightboxImage.alt = `Foto properti ${currentIndex + 1}`;
+                        counter.textContent = `${currentIndex + 1} / ${images.length}`;
+                    }
+                    function open(index) {
+                        currentIndex = Math.max(0, Math.min(index, images.length - 1));
+                        lastFocusedElement = document.activeElement;
+                        renderImage();
+                        lightbox.classList.remove('hidden');
+                        lightbox.classList.add('flex');
+                        document.body.style.overflow = 'hidden';
+                        closeButton.focus();
+                    }
+                    function close() {
+                        lightbox.classList.add('hidden');
+                        lightbox.classList.remove('flex');
+                        document.body.style.overflow = '';
+                        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') lastFocusedElement.focus();
+                    }
+                    function next() { currentIndex = (currentIndex + 1) % images.length; renderImage(); }
+                    function prev() { currentIndex = (currentIndex - 1 + images.length) % images.length; renderImage(); }
+
+                    document.querySelectorAll('[data-branch-gallery-open]').forEach(button => {
+                        button.addEventListener('click', () => open(Number(button.dataset.branchGalleryOpen) || 0));
+                    });
+                    closeButton.addEventListener('click', close);
+                    nextButton.addEventListener('click', next);
+                    prevButton.addEventListener('click', prev);
+                    lightbox.addEventListener('click', event => { if (event.target === lightbox) close(); });
+                    document.addEventListener('keydown', event => {
+                        if (lightbox.classList.contains('hidden')) return;
+                        if (event.key === 'Escape') close();
+                        if (event.key === 'ArrowRight') next();
+                        if (event.key === 'ArrowLeft') prev();
+                    });
+                });
+            </script>
+        @endpush
     @endif
 
 @endsection

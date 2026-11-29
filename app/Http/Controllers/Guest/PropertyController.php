@@ -47,6 +47,7 @@ class PropertyController extends Controller
             ->where('status', config('ekost.property_active_status', 'active'))
             ->with([
                 'facilities',
+                'images',
                 'rooms' => fn ($query) => $query
                     ->where('status', config('ekost.room_active_status', 'active')),
             ])
