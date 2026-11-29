@@ -263,8 +263,8 @@ class DatabaseSeeder extends Seeder
 
             /*
              * 5. KAMAR + PIVOT FASILITAS
-             * Semua kamar menggunakan foto demo yang sama, dengan path yang
-             * dikonfigurasi pada $demoImagePath di bagian awal seeder.
+             * Setiap kamar menggunakan satu foto utama dan 4 foto tambahan galeri.
+             * Semua menggunakan path demo yang sama, dikonfigurasi pada $demoImagePath.
              */
             $roomDefinitions = [
                 ['branch' => 0, 'code' => 'A-101', 'type' => 'Single', 'price' => 900000, 'status' => 'active'],
@@ -306,6 +306,18 @@ class DatabaseSeeder extends Seeder
                     'price' => $definition['price'],
                     'branch' => $definition['branch'],
                 ];
+
+                // Tambahkan 4 foto galeri untuk setiap kamar menggunakan foto demo yang sama.
+                // Foto utama tetap disimpan pada kolom room.image_path.
+                for ($galleryIndex = 1; $galleryIndex <= 4; $galleryIndex++) {
+                    DB::table('room_images')->insert([
+                        'room_id' => $roomId,
+                        'image_path' => $demoImagePath,
+                        'is_primary' => false,
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ]);
+                }
 
                 $roomFacilityNames = ['Kasur', 'Lemari', 'Meja Belajar', 'Wi-Fi'];
                 if (in_array($definition['type'], ['Deluxe', 'Suite'], true)) {
