@@ -65,6 +65,8 @@ class TenantController extends Controller
         $search = trim((string) $request->query('q', ''));
         $branchId = $request->query('branch_id');
         $status = (string) $request->query('status', 'all');
+        $sort = (string) $request->query('sort', 'name_asc');
+        abort_unless(in_array($sort, ['name_asc','name_desc','latest_asc','latest_desc'], true), 404);
         $branches = BranchDorm::query()->whereIn('id', $this->ownedBranchIds($request))->orderBy('name')->get();
 
         abort_if($branchId && !$branches->contains('id', (int) $branchId), 404);
@@ -122,7 +124,10 @@ class TenantController extends Controller
                 ->with(['room.branchDorm'])->latest(),
             'rents' => fn ($rent) => $rent->whereHas('room', fn (Builder $room) => $room->whereIn('branch_dorm_id', $ownedIds))
                 ->with(['room.branchDorm'])->latest(),
-        ])->latest()->paginate(10)->withQueryString();
+        ])->when($sort === 'name_asc', fn ($q) => $q->orderBy(\App\Models\User::query()->select('fname')->whereColumn('users.id', 'tenants.user_id')) )
+            ->when($sort === 'name_desc', fn ($q) => $q->orderByDesc(\App\Models\User::query()->select('fname')->whereColumn('users.id', 'tenants.user_id')) )
+            ->when(in_array($sort, ['latest_asc','latest_desc']), fn ($q) => $q->orderBy('tenants.id', $sort === 'latest_asc' ? 'asc' : 'desc'))
+            ->paginate(10)->withQueryString();
 
         foreach ($tenants as $tenant) {
             $tenant->setAttribute('derived_status', $this->tenantStatus($tenant));
@@ -131,7 +136,7 @@ class TenantController extends Controller
             $tenant->setAttribute('latest_transaction', !$latestRent ? $latestBooking : (!$latestBooking || $latestRent->created_at >= $latestBooking->created_at ? $latestRent : $latestBooking));
         }
 
-        return view('pages.owner.tenants.index', compact('tenants', 'branches', 'search', 'branchId', 'status', 'summary'));
+        return view('pages.owner.tenants.index', compact('tenants', 'branches', 'search', 'branchId', 'status', 'summary', 'sort'));
     }
 
     public function show(Request $request, string $publicId): View

@@ -98,6 +98,9 @@ class TransactionController extends Controller
 
         [$month, $year, $status, $search] = $this->validatedPeriod($request);
 
+        $sort = (string) $request->query('sort', 'latest');
+        abort_unless(in_array($sort, ['latest', 'oldest', 'start_asc', 'start_desc', 'end_asc', 'end_desc', 'amount_asc', 'amount_desc', 'code_asc', 'code_desc'], true), 404);
+
         $query = DB::table('rent as rt')
             ->join('room as rm', 'rm.id', '=', 'rt.room_id')
             ->join('branch_dorm as b', 'b.id', '=', 'rm.branch_dorm_id')
@@ -182,8 +185,16 @@ class TransactionController extends Controller
             'u.fname',
             'u.lname'
         )
-            ->orderByDesc('rt.created_at')
-            ->orderByDesc('rt.id')
+            ->when($sort === 'oldest', fn ($q) => $q->orderBy('rt.created_at')->orderBy('rt.id'))
+            ->when($sort === 'start_asc', fn ($q) => $q->orderBy('rt.start_date')->orderBy('rt.id'))
+            ->when($sort === 'start_desc', fn ($q) => $q->orderByDesc('rt.start_date')->orderByDesc('rt.id'))
+            ->when($sort === 'end_asc', fn ($q) => $q->orderBy('rt.end_date')->orderBy('rt.id'))
+            ->when($sort === 'end_desc', fn ($q) => $q->orderByDesc('rt.end_date')->orderByDesc('rt.id'))
+            ->when($sort === 'amount_asc', fn ($q) => $q->orderBy('rt.total_price')->orderBy('rt.id'))
+            ->when($sort === 'amount_desc', fn ($q) => $q->orderByDesc('rt.total_price')->orderByDesc('rt.id'))
+            ->when($sort === 'code_asc', fn ($q) => $q->orderBy('rt.rent_code'))
+            ->when($sort === 'code_desc', fn ($q) => $q->orderByDesc('rt.rent_code'))
+            ->when($sort === 'latest', fn ($q) => $q->orderByDesc('rt.created_at')->orderByDesc('rt.id'))
             ->paginate(15)
             ->withQueryString();
 
@@ -195,7 +206,8 @@ class TransactionController extends Controller
             'month',
             'year',
             'status',
-            'search'
+            'search',
+            'sort'
         ));
     }
 
@@ -207,6 +219,9 @@ class TransactionController extends Controller
         [$ownerId, $branches, $branchId] = $this->ownerContext($request);
 
         [$month, $year, $status, $search] = $this->validatedPeriod($request);
+
+        $sort = (string) $request->query('sort', 'latest');
+        abort_unless(in_array($sort, ['latest', 'oldest', 'amount_asc', 'amount_desc', 'code_asc', 'code_desc', 'status_asc', 'status_desc'], true), 404);
 
         $baseQuery = DB::table('payment as p')
             ->join('booking as bk', 'bk.id', '=', 'p.booking_id')
@@ -324,8 +339,14 @@ class TransactionController extends Controller
             'u.fname',
             'u.lname'
         )
-            ->orderByRaw('COALESCE(p.paid_at, p.created_at) DESC')
-            ->orderByDesc('p.id')
+            ->when($sort === 'latest', fn ($q) => $q->orderByRaw('COALESCE(p.paid_at, p.created_at) DESC')->orderByDesc('p.id'))
+            ->when($sort === 'oldest', fn ($q) => $q->orderByRaw('COALESCE(p.paid_at, p.created_at) ASC')->orderBy('p.id'))
+            ->when($sort === 'amount_asc', fn ($q) => $q->orderBy('p.amount')->orderBy('p.id'))
+            ->when($sort === 'amount_desc', fn ($q) => $q->orderByDesc('p.amount')->orderByDesc('p.id'))
+            ->when($sort === 'code_asc', fn ($q) => $q->orderBy('p.payment_code'))
+            ->when($sort === 'code_desc', fn ($q) => $q->orderByDesc('p.payment_code'))
+            ->when($sort === 'status_asc', fn ($q) => $q->orderBy('p.status')->orderBy('p.id'))
+            ->when($sort === 'status_desc', fn ($q) => $q->orderByDesc('p.status')->orderByDesc('p.id'))
             ->paginate(15)
             ->withQueryString();
 
@@ -337,7 +358,8 @@ class TransactionController extends Controller
             'month',
             'year',
             'status',
-            'search'
+            'search',
+            'sort'
         ));
     }
 }

@@ -68,6 +68,9 @@ class RentController extends Controller
 
         [$month, $year, $status, $search] = $this->validatedFilters($request);
 
+        $sort = (string) $request->query('sort', 'latest');
+        abort_unless(in_array($sort, ['latest', 'oldest', 'start_asc', 'start_desc', 'end_asc', 'end_desc', 'amount_asc', 'amount_desc', 'code_asc', 'code_desc'], true), 404);
+
         $query = DB::table('rent as rt')
             ->join('room as rm', 'rm.id', '=', 'rt.room_id')
             ->join('branch_dorm as b', 'b.id', '=', 'rm.branch_dorm_id')
@@ -152,8 +155,16 @@ class RentController extends Controller
             'u.fname',
             'u.lname'
         )
-            ->orderByDesc('rt.created_at')
-            ->orderByDesc('rt.id')
+            ->when($sort === 'oldest', fn ($q) => $q->orderBy('rt.created_at')->orderBy('rt.id'))
+            ->when($sort === 'start_asc', fn ($q) => $q->orderBy('rt.start_date')->orderBy('rt.id'))
+            ->when($sort === 'start_desc', fn ($q) => $q->orderByDesc('rt.start_date')->orderByDesc('rt.id'))
+            ->when($sort === 'end_asc', fn ($q) => $q->orderBy('rt.end_date')->orderBy('rt.id'))
+            ->when($sort === 'end_desc', fn ($q) => $q->orderByDesc('rt.end_date')->orderByDesc('rt.id'))
+            ->when($sort === 'amount_asc', fn ($q) => $q->orderBy('rt.total_price')->orderBy('rt.id'))
+            ->when($sort === 'amount_desc', fn ($q) => $q->orderByDesc('rt.total_price')->orderByDesc('rt.id'))
+            ->when($sort === 'code_asc', fn ($q) => $q->orderBy('rt.rent_code'))
+            ->when($sort === 'code_desc', fn ($q) => $q->orderByDesc('rt.rent_code'))
+            ->when($sort === 'latest', fn ($q) => $q->orderByDesc('rt.created_at')->orderByDesc('rt.id'))
             ->paginate(15)
             ->withQueryString();
 
@@ -165,7 +176,8 @@ class RentController extends Controller
             'month',
             'year',
             'status',
-            'search'
+            'search',
+            'sort'
         ));
     }
 }

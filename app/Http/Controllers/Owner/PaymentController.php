@@ -68,6 +68,9 @@ class PaymentController extends Controller
 
         [$month, $year, $status, $search] = $this->validatedFilters($request);
 
+        $sort = (string) $request->query('sort', 'latest');
+        abort_unless(in_array($sort, ['latest', 'oldest', 'amount_asc', 'amount_desc', 'code_asc', 'code_desc', 'status_asc', 'status_desc'], true), 404);
+
         $baseQuery = DB::table('payment as p')
             ->join('booking as bk', 'bk.id', '=', 'p.booking_id')
             ->join('room as rm', 'rm.id', '=', 'bk.room_id')
@@ -184,8 +187,14 @@ class PaymentController extends Controller
             'u.fname',
             'u.lname'
         )
-            ->orderByRaw('COALESCE(p.paid_at, p.created_at) DESC')
-            ->orderByDesc('p.id')
+            ->when($sort === 'latest', fn ($q) => $q->orderByRaw('COALESCE(p.paid_at, p.created_at) DESC')->orderByDesc('p.id'))
+            ->when($sort === 'oldest', fn ($q) => $q->orderByRaw('COALESCE(p.paid_at, p.created_at) ASC')->orderBy('p.id'))
+            ->when($sort === 'amount_asc', fn ($q) => $q->orderBy('p.amount')->orderBy('p.id'))
+            ->when($sort === 'amount_desc', fn ($q) => $q->orderByDesc('p.amount')->orderByDesc('p.id'))
+            ->when($sort === 'code_asc', fn ($q) => $q->orderBy('p.payment_code'))
+            ->when($sort === 'code_desc', fn ($q) => $q->orderByDesc('p.payment_code'))
+            ->when($sort === 'status_asc', fn ($q) => $q->orderBy('p.status')->orderBy('p.id'))
+            ->when($sort === 'status_desc', fn ($q) => $q->orderByDesc('p.status')->orderByDesc('p.id'))
             ->paginate(15)
             ->withQueryString();
 
@@ -197,7 +206,8 @@ class PaymentController extends Controller
             'month',
             'year',
             'status',
-            'search'
+            'search',
+            'sort'
         ));
     }
 }

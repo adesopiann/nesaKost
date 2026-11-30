@@ -95,6 +95,11 @@
                         <option value="{{ $value }}" @selected($status === $value)>{{ $label }}</option>
                     @endforeach
                 </select>
+                <select name="sort" class="rounded-lg border border-slate-200 px-3 py-2.5 text-sm">
+                    @foreach (['latest'=>'Transaksi terbaru','oldest'=>'Transaksi terlama','amount_asc'=>'Nominal (terendah)','amount_desc'=>'Nominal (tertinggi)','code_asc'=>'Kode pembayaran (A–Z)','code_desc'=>'Kode pembayaran (Z–A)','status_asc'=>'Status (A–Z)','status_desc'=>'Status (Z–A)'] as $value=>$label)
+                        <option value="{{ $value }}" @selected($sort === $value)>{{ $label }}</option>
+                    @endforeach
+                </select>
                 <div class="flex gap-2"><input type="search" name="q" value="{{ $search }}"
                         placeholder="Cari kode, penyewa, kamar..."
                         class="min-w-0 flex-1 rounded-lg border border-slate-200 px-3 py-2.5 text-sm"><button

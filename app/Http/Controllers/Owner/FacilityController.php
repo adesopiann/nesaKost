@@ -23,6 +23,8 @@ class FacilityController extends Controller
     {
         $owner = $this->owner();
         $search = trim((string) $request->query('q', ''));
+        $sort = (string) $request->query('sort', 'name_asc');
+        abort_unless(in_array($sort, ['name_asc','name_desc','type_asc','usage_desc','usage_asc'], true), 404);
         $facilities = Facility::where('owner_id', $owner->id)
             ->withCount(['branches', 'rooms'])
             ->when(in_array($request->query('type'), ['branch', 'room'], true), fn ($q) => $q->where('facility_type', $request->query('type')))
@@ -30,9 +32,14 @@ class FacilityController extends Controller
                 $sub->where('facility_name', 'like', "%{$search}%")
                     ->orWhere('description', 'like', "%{$search}%");
             }))
-            ->orderBy('facility_name')->paginate(10)->withQueryString();
+            ->when($sort === 'name_asc', fn ($q) => $q->orderBy('facility_name'))
+            ->when($sort === 'name_desc', fn ($q) => $q->orderByDesc('facility_name'))
+            ->when($sort === 'type_asc', fn ($q) => $q->orderBy('facility_type')->orderBy('facility_name'))
+            ->when($sort === 'usage_desc', fn ($q) => $q->orderByRaw('(branches_count + rooms_count) DESC')->orderBy('facility_name'))
+            ->when($sort === 'usage_asc', fn ($q) => $q->orderByRaw('(branches_count + rooms_count) ASC')->orderBy('facility_name'))
+            ->paginate(10)->withQueryString();
 
-        return view('pages.owner.facilities.index', compact('facilities', 'search'));
+        return view('pages.owner.facilities.index', compact('facilities', 'search', 'sort'));
     }
 
     public function store(Request $request): RedirectResponse

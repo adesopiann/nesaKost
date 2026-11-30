@@ -42,6 +42,11 @@
                     <input type="search" name="q" value="{{ $search }}"
                         placeholder="Cari kode, tipe, deskripsi, atau cabang..."
                         class="w-full rounded-lg border-0 bg-indigo-50 px-4 py-3 text-sm outline-none ring-blue-300 focus:ring-2">
+                    <select name="sort" class="rounded-lg border-0 bg-indigo-50 px-4 py-3 text-sm outline-none ring-blue-300 focus:ring-2">
+                        @foreach (['code_asc'=>'Kode kamar (A–Z)','code_desc'=>'Kode kamar (Z–A)','price_asc'=>'Harga (termurah)','price_desc'=>'Harga (termahal)','branch_asc'=>'Cabang (A–Z)','branch_desc'=>'Cabang (Z–A)','active_first'=>'Kamar aktif terlebih dahulu','available_first'=>'Kode kamar (A–Z)'] as $value=>$label)
+                            <option value="{{ $value }}" @selected($sort === $value)>{{ $label }}</option>
+                        @endforeach
+                    </select>
                     <select name="branch"
                         class="rounded-lg border-0 bg-indigo-50 px-4 py-3 text-sm outline-none ring-blue-300 focus:ring-2">
                         <option value="">Semua cabang</option>

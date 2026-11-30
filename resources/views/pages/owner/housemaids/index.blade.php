@@ -42,6 +42,11 @@
                     <option value="active" @selected($status === 'active')>Aktif</option>
                     <option value="inactive" @selected($status === 'inactive')>Nonaktif</option>
                 </select>
+                <select name="sort" class="rounded-lg border border-slate-200 px-3 py-2.5 text-sm">
+                    @foreach (['name_asc'=>'Nama (A–Z)','name_desc'=>'Nama (Z–A)','salary_asc'=>'Gaji (terendah)','salary_desc'=>'Gaji (tertinggi)','status_asc'=>'Status (A–Z)','status_desc'=>'Status (Z–A)'] as $value=>$label)
+                        <option value="{{ $value }}" @selected($sort === $value)>{{ $label }}</option>
+                    @endforeach
+                </select>
                 <div class="flex gap-2"><button
                         class="rounded-lg hover:bg-blue-800 px-4 py-2.5 text-sm font-semibold text-white">Terapkan</button><a
                         href="{{ route('owner.housemaids.index') }}"

@@ -38,6 +38,8 @@ class HousemaidController extends Controller
         $owner = $this->currentOwner($request);
         $search = trim((string) $request->query('q', ''));
         $status = (string) $request->query('status', 'all');
+        $sort = (string) $request->query('sort', 'name_asc');
+        abort_unless(in_array($sort, ['name_asc','name_desc','salary_asc','salary_desc','status_asc','status_desc'], true), 404);
         abort_unless(in_array($status, ['all', 'active', 'inactive'], true), 404);
 
         $query = Housemaid::query()
@@ -60,11 +62,16 @@ class HousemaidController extends Controller
             'inactive' => (clone $summaryQuery)->where('status', 'inactive')->count(),
         ];
 
-        $housemaids = $query->orderByRaw("CASE WHEN status = 'active' THEN 0 ELSE 1 END")
-            ->orderBy('fname')->orderBy('lname')
+        $housemaids = $query
+            ->when($sort === 'name_asc', fn ($q) => $q->orderBy('fname')->orderBy('lname'))
+            ->when($sort === 'name_desc', fn ($q) => $q->orderByDesc('fname')->orderByDesc('lname'))
+            ->when($sort === 'salary_asc', fn ($q) => $q->orderBy('salary')->orderBy('fname'))
+            ->when($sort === 'salary_desc', fn ($q) => $q->orderByDesc('salary')->orderBy('fname'))
+            ->when($sort === 'status_asc', fn ($q) => $q->orderBy('status')->orderBy('fname'))
+            ->when($sort === 'status_desc', fn ($q) => $q->orderByDesc('status')->orderBy('fname'))
             ->paginate(10)->withQueryString();
 
-        return view('pages.owner.housemaids.index', compact('housemaids', 'summary', 'search', 'status'));
+        return view('pages.owner.housemaids.index', compact('housemaids', 'summary', 'search', 'status', 'sort'));
     }
 
     public function create(Request $request): View

@@ -40,6 +40,8 @@ class BookingController extends Controller
         $search = trim($validated['q'] ?? '');
         $from = $validated['from'] ?? null;
         $to = $validated['to'] ?? null;
+        $sort = (string) $request->query('sort', 'latest');
+        abort_unless(in_array($sort, ['latest','oldest','start_asc','start_desc','amount_asc','amount_desc','code_asc','code_desc'], true), 404);
 
         $query = Booking::query()
             ->with(['tenant.user', 'room.branchDorm', 'payments', 'rent'])
@@ -72,9 +74,19 @@ class BookingController extends Controller
             'cancelled' => (clone $summaryQuery)->where('status', 'cancelled')->count(),
         ];
 
-        $bookings = $query->orderByDesc('created_at')->orderByDesc('id')->paginate(15)->withQueryString();
+        switch ($sort) {
+            case 'oldest': $query->orderBy('created_at')->orderBy('id'); break;
+            case 'start_asc': $query->orderBy('start_date')->orderBy('id'); break;
+            case 'start_desc': $query->orderByDesc('start_date')->orderByDesc('id'); break;
+            case 'amount_asc': $query->orderBy('total_price')->orderBy('id'); break;
+            case 'amount_desc': $query->orderByDesc('total_price')->orderByDesc('id'); break;
+            case 'code_asc': $query->orderBy('booking_code'); break;
+            case 'code_desc': $query->orderByDesc('booking_code'); break;
+            default: $query->orderByDesc('created_at')->orderByDesc('id');
+        }
+        $bookings = $query->paginate(15)->withQueryString();
 
-        return view('pages.owner.bookings.index', compact('bookings', 'summary', 'branches', 'branchId', 'status', 'type', 'search', 'from', 'to'));
+        return view('pages.owner.bookings.index', compact('bookings', 'summary', 'branches', 'branchId', 'status', 'type', 'search', 'from', 'to', 'sort'));
     }
 
     public function show(Request $request, string $bookingCode): View

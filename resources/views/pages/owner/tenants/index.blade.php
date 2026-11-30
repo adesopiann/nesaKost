@@ -62,6 +62,11 @@
                         <option value="{{ $value }}" @selected($status === $value)>{{ $label }}</option>
                     @endforeach
                 </select>
+                <select name="sort" class="rounded-lg border border-slate-200 px-3 py-2.5 text-sm">
+                    @foreach (['name_asc'=>'Nama (A–Z)','name_desc'=>'Nama (Z–A)','latest_desc'=>'ID terbaru','latest_asc'=>'ID terlama'] as $value=>$label)
+                        <option value="{{ $value }}" @selected($sort === $value)>{{ $label }}</option>
+                    @endforeach
+                </select>
                 <input type="search" name="q" value="{{ $search }}"
                     placeholder="Cari nama, email, atau nomor HP"
                     class="rounded-lg border border-slate-200 px-3 py-2.5 text-sm">

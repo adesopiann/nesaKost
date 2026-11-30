@@ -60,6 +60,9 @@ class RoomController extends Controller
     ): View {
         $search = trim((string) $request->query('q', ''));
         $branchId = $request->query('branch');
+        $sort = (string) $request->query('sort', 'code_asc');
+        $roomSorts = ['code_asc', 'code_desc', 'price_asc', 'price_desc', 'branch_asc', 'branch_desc', 'active_first', 'available_first'];
+        abort_unless(in_array($sort, $roomSorts, true), 404);
 
         $branches = $this->ownerBranches($request)
             ->orderBy('name')
@@ -95,8 +98,18 @@ class RoomController extends Controller
             $roomsQuery->where('branch_dorm_id', (int) $branchId);
         }
 
+        switch ($sort) {
+            case 'code_desc': $roomsQuery->orderByDesc('room_code'); break;
+            case 'price_asc': $roomsQuery->orderBy('monthly_price'); break;
+            case 'price_desc': $roomsQuery->orderByDesc('monthly_price'); break;
+            case 'branch_asc': $roomsQuery->orderBy('branch_dorm_id')->orderBy('room_code'); break;
+            case 'branch_desc': $roomsQuery->orderByDesc('branch_dorm_id')->orderBy('room_code'); break;
+            case 'active_first': $roomsQuery->orderByRaw("CASE WHEN room.status = 'active' THEN 0 ELSE 1 END")->orderBy('room_code'); break;
+            case 'available_first': $roomsQuery->orderByRaw("CASE WHEN room.status = 'active' AND NOT EXISTS (SELECT 1 FROM rent rt WHERE rt.room_id = room.id AND rt.status IN ('scheduled','active') AND rt.start_date <= ? AND rt.end_date >= ?) AND NOT EXISTS (SELECT 1 FROM booking bk WHERE bk.room_id = room.id AND (bk.status = 'confirmed' OR (bk.status = 'pending_payment' AND (bk.expires_at IS NULL OR bk.expires_at > ?))) AND bk.start_date <= ? AND bk.end_date >= ?) THEN 0 ELSE 1 END", [today()->toDateString(), today()->toDateString(), now(), today()->toDateString(), today()->toDateString()])->orderBy('room_code'); break;
+            default: $roomsQuery->orderBy('room_code');
+        }
+
         $rooms = $roomsQuery
-            ->latest('room.id')
             ->paginate(10)
             ->withQueryString();
 
@@ -135,6 +148,7 @@ class RoomController extends Controller
             'branches',
             'search',
             'branchId',
+            'sort',
             'totalRooms',
             'availableRooms',
             'occupiedRooms'

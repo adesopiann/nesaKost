@@ -56,6 +56,10 @@
                         <option value="">Semua jenis</option>
                         <option value="branch" @selected(request('type') === 'branch')>Fasilitas Cabang</option>
                         <option value="room" @selected(request('type') === 'room')>Fasilitas Kamar</option>
+                    </select><select name="sort" class="rounded-lg border border-slate-200 px-3 py-2 text-sm">
+                        @foreach (['name_asc'=>'Nama (A–Z)','name_desc'=>'Nama (Z–A)','type_asc'=>'Jenis','usage_desc'=>'Paling banyak digunakan','usage_asc'=>'Paling sedikit digunakan'] as $value=>$label)
+                            <option value="{{ $value }}" @selected($sort === $value)>{{ $label }}</option>
+                        @endforeach
                     </select><input name="q" value="{{ $search }}" placeholder="Cari fasilitas..."
                         class="rounded-lg border border-slate-200 px-3 py-2 text-sm"><button
                         class="rounded-lg bg-blue-900 hover:bg-blue-800 px-4 py-2 text-sm font-semibold text-white">Cari</button>

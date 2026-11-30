@@ -72,6 +72,13 @@
                         class="min-w-0 flex-1 rounded-lg border border-slate-200 px-3 py-2.5 text-sm">
                     <button class="rounded-lg bg-[#1D4E80] px-4 py-2.5 text-sm font-semibold text-white">Cari</button>
                 </div>
+                <div class="sm:col-span-2 lg:col-span-6">
+                    <select name="sort" class="rounded-lg border border-slate-200 px-3 py-2.5 text-sm">
+                        @foreach (['latest'=>'Booking terbaru','oldest'=>'Booking terlama','start_asc'=>'Tanggal sewa (terdekat)','start_desc'=>'Tanggal sewa (terjauh)','amount_asc'=>'Total (terendah)','amount_desc'=>'Total (tertinggi)','code_asc'=>'Kode booking (A–Z)','code_desc'=>'Kode booking (Z–A)'] as $value=>$label)
+                            <option value="{{ $value }}" @selected($sort === $value)>{{ $label }}</option>
+                        @endforeach
+                    </select>
+                </div>
                 <div class="sm:col-span-2 lg:col-span-6 flex flex-col gap-2">
                     <p class="text-xs text-slate-500">Filter tanggal berdasarkan kapan booking dibuat (bukan tanggal mulai atau berakhirnya masa sewa). Isi tanggal awal dan/atau akhir untuk membatasi rentang data.</p>
                     <a href="{{ route('owner.bookings.index') }}" class="text-sm text-slate-500 hover:text-slate-800">Reset filter</a>
