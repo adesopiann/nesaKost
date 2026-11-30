@@ -79,7 +79,7 @@
                                 </td>
                                 <td class="whitespace-nowrap px-5 py-4 text-right">
                                     <div class="inline-flex items-center justify-end gap-2">
-                                        <a href="{{ route('owner.housemaids.show', $item) }}"
+                                        <a href="{{ route('owner.housemaids.show', ['housemaid' => $item->public_id]) }}"
                                             class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
                                             Detail
                                         </a>
@@ -92,7 +92,7 @@
                                             </summary>
                                             <div data-dropdown-menu
                                                 class="z-[9999] hidden w-56 rounded-xl border border-slate-200 bg-white p-2 text-left shadow-xl">
-                                                <a href="{{ route('owner.housemaids.edit', $item) }}"
+                                                <a href="{{ route('owner.housemaids.edit', ['housemaid' => $item->public_id]) }}"
                                                     class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-50">
                                                     <i data-feather="edit-2" class="h-4 w-4"></i>
                                                     Edit data OB
@@ -103,7 +103,7 @@
                                                     class="px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
                                                     Ubah status
                                                 </p>
-                                                <form method="POST" action="{{ route('owner.housemaids.status', $item) }}"
+                                                <form method="POST" action="{{ route('owner.housemaids.status', ['housemaid' => $item->public_id]) }}"
                                                     data-confirm-modal
                                                     data-confirm-variant="warning"
                                                     data-confirm-title="{{ $item->status === 'active' ? 'Nonaktifkan OB' : 'Aktifkan OB' }}"
@@ -123,7 +123,7 @@
                                                 @if ($item->status === 'inactive')
                                                     <div class="my-1 border-t border-slate-100"></div>
                                                     <form method="POST"
-                                                        action="{{ route('owner.housemaids.destroy', $item) }}"
+                                                        action="{{ route('owner.housemaids.destroy', ['housemaid' => $item->public_id]) }}"
                                                         data-confirm-modal
                                                         data-confirm-variant="danger"
                                                         data-confirm-title="Hapus data OB"

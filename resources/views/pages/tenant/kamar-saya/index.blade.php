@@ -121,6 +121,12 @@
                                             </span>
                                         </div>
 
+                                        @if ($room && $room->status === 'active')
+                                            <a href="{{ route('guest.rooms.show', $room->public_id) }}" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-900 hover:text-blue-700 hover:underline">
+                                                Lihat halaman detail kamar <span aria-hidden="true">&rarr;</span>
+                                            </a>
+                                        @endif
+
                                         @if ($description !== '')
                                             <div class="mt-4">
                                                 <h4 class="text-sm font-semibold text-slate-800">Deskripsi Kamar</h4>

@@ -265,10 +265,10 @@
                         Rp{{ number_format((float) $room->monthly_price, 0, ',', '.') }}
                     </p>
 
-                    <form action="{{ route('guest.rooms.show', $room->room_code) }}" method="GET" class="mt-5"
+                    <form action="{{ route('guest.rooms.show', $room->public_id) }}" method="GET" class="mt-5"
                         id="room-booking-form">
                         <div data-availability-calendar
-                            data-availability-url="{{ route('guest.rooms.availability', $room->room_code) }}"
+                            data-availability-url="{{ route('guest.rooms.availability', $room->public_id) }}"
                             data-initial-date="{{ $selectedStartDate ?? '' }}"
                             data-initial-duration="{{ $selectedDurationMonth ?? '' }}">
                             <label for="duration_month_detail" class="text-sm font-semibold text-slate-800">

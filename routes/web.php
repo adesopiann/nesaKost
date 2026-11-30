@@ -40,11 +40,11 @@ Route::get('/kost/{property}', [PropertyController::class, 'show'])
     ->name('guest.properties.show');
 
 Route::get('/kamar/{roomCode}', [RoomDetailController::class, 'show'])
-    ->where('roomCode', '[A-Za-z0-9-]+')
+    ->whereUuid('roomCode')
     ->name('guest.rooms.show');
 
 Route::get('/rooms/{roomCode}/availability', [PropertyController::class, 'availability'])
-    ->where('roomCode', '[A-Za-z0-9-]+')
+    ->whereUuid('roomCode')
     ->name('guest.rooms.availability');
 
 
@@ -113,14 +113,14 @@ Route::middleware('auth')->group(function () {
         Route::get('/penyewa', [TenantController::class, 'index'])->name('tenants.index');
         Route::get('/penyewa/{publicId}', [TenantController::class, 'show'])->whereUuid('publicId')->name('tenants.show');
 
-        Route::resource('rooms', RoomController::class)->names('rooms');
+        Route::resource('rooms', RoomController::class)->names('rooms')->whereUuid('room');
 
         Route::patch('/housemaids/{housemaid}/status', [HousemaidController::class, 'updateStatus'])
             ->whereUuid('housemaid')
             ->name('housemaids.status');
         Route::resource('housemaids', HousemaidController::class)->parameters(['housemaids' => 'housemaid'])->names('housemaids');
         Route::patch('/rooms/{room}/status', [RoomController::class, 'updateStatus'])
-            ->where('room', '[A-Za-z0-9-]+')
+            ->whereUuid('room')
             ->name('rooms.update-status');
 
         Route::get('/bookings', [OwnerBookingController::class, 'index'])->name('bookings.index');

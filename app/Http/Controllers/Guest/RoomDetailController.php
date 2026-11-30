@@ -20,7 +20,7 @@ class RoomDetailController extends Controller
         RoomAvailabilityService $availabilityService
     ): View {
         $room = Room::query()
-            ->where('room_code', $roomCode)
+            ->where('public_id', $roomCode)
             ->where('status', config('ekost.room_active_status', 'active'))
             ->whereHas('branchDorm', function ($query) {
                 $query->where(

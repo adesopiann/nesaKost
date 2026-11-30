@@ -15,10 +15,11 @@ class Room extends Model
 
     public function getRouteKeyName(): string
     {
-        return 'room_code';
+        return 'public_id';
     }
 
     protected $fillable = [
+        'public_id',
         'room_code',
         'branch_dorm_id',
         'type',

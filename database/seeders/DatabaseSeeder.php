@@ -256,6 +256,7 @@ class DatabaseSeeder extends Seeder
 
             foreach ($housemaidDefinitions as $definition) {
                 $housemaidId = DB::table('housemaid')->insertGetId([
+                    'public_id' => (string) Str::uuid(),
                     'owner_id' => $ownerId,
                     'fname' => $definition['fname'],
                     'lname' => $definition['lname'],
@@ -304,6 +305,7 @@ class DatabaseSeeder extends Seeder
             $rooms = [];
             foreach ($roomDefinitions as $definition) {
                 $roomId = DB::table('room')->insertGetId([
+                    'public_id' => (string) Str::uuid(),
                     'room_code' => $definition['code'],
                     'branch_dorm_id' => $branches[$definition['branch']],
                     'type' => $definition['type'],

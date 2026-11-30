@@ -226,7 +226,7 @@
                                     {{ $statusLabel }}
                                 </span>
 
-                                <a href="{{ route('guest.rooms.show', $room->room_code) }}"
+                                <a href="{{ route('guest.rooms.show', $room->public_id) }}"
                                     class="mt-6 inline-flex w-full items-center justify-center rounded-lg bg-blue-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-800">
                                     Lihat Detail & Cek Ketersediaan
                                 </a>

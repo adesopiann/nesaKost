@@ -47,7 +47,7 @@ class RoomController extends Controller
                 'firstImage',
                 'facilities' => fn ($query) => $query->where('facility.facility_type', 'room')->orderBy('facility_name'),
             ])
-            ->where('room_code', $roomCode)
+            ->where('public_id', $roomCode)
             ->firstOrFail();
     }
 
@@ -164,7 +164,7 @@ class RoomController extends Controller
                 'required',
                 'string',
                 'max:20',
-                'unique:room,room_code',
+                Rule::unique('room', 'room_code')->where(fn ($query) => $query->where('branch_dorm_id', $request->input('branch_dorm_id'))),
             ],
             'branch_dorm_id' => [
                 'required',
@@ -578,7 +578,7 @@ class RoomController extends Controller
                 'required',
                 'string',
                 'max:20',
-                Rule::unique('room', 'room_code')->ignore($room->id),
+                Rule::unique('room', 'room_code')->where(fn ($query) => $query->where('branch_dorm_id', $request->input('branch_dorm_id')))->ignore($room->id),
             ],
             'branch_dorm_id' => [
                 'required',

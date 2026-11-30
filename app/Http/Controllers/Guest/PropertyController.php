@@ -29,7 +29,7 @@ class PropertyController extends Controller
                 'status',
                 config('ekost.property_active_status', 'active')
             ))
-            ->where('room_code', $roomCode)
+            ->where('public_id', $roomCode)
             ->firstOrFail();
 
         return response()->json(
