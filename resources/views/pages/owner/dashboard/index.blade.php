@@ -7,7 +7,6 @@
         $money = fn($value) => 'Rp ' . number_format((float) $value, 0, ',', '.');
         $branchColors = ['#2450D8', '#12A5E5', '#10B981', '#F59E0B', '#8B5CF6', '#EF4444', '#64748B'];
         $maxMethodCount = max(1, (int) ($paymentMethodTotals->max('transaction_count') ?? 1));
-        $yearOptions = range((int) $year, max((int) $year, (int) now()->year - 4));
     @endphp
 
     <div class="space-y-6">
