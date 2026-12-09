@@ -20,15 +20,13 @@
             'icon' => 'briefcase',
         ],
     ];
-@endphp--------------------------------------------------------------------------------- Overlay khusus tampilan mobile --}}
+@endphp
 <div id="sidebar-overlay" class="fixed inset-0 z-40 hidden bg-slate-950/40 lg:hidden"></div>
 
 <aside id="owner-sidebar"
     class="fixed inset-y-0 left-0 z-50 flex w-[280px] -translate-x-full flex-col border-r border-slate-100 bg-white transition-transform duration-300 lg:translate-x-0">
     <div class="flex h-[72px] shrink-0 items-center gap-3 border-b border-slate-100 px-6">
-        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#1D4E80] text-white">
-            <i data-feather="grid" class="h-5 w-5"></i>
-        </div>
+        <img src="{{ asset('nesakost-logo-icon.svg') }}" alt="NesaKost Logo" class="h-8 w-8 object-contain">
         <div class="min-w-0">
             <p class="text-[15px] font-bold leading-5 tracking-tight text-slate-800">nesaKost - Management</p>
             <p class="text-[11px] font-medium leading-4 text-slate-500">v1.0</p>

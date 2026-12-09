@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="title desc">
+<title id="title">nesaKost horizontal logo</title>
+<desc id="desc">Deep blue architectural lowercase n monogram and exact nesaKost wordmark.</desc>
+<g transform="translate(25 10) scale(0.92)">
+<path d="M30 200V55L105 12V52C125 29 181 37 190 91V200H145V101C145 72 127 65 106 78L75 98V200H30Z" fill="#1757A6"/>
+<path d="M49 200V109L105 75L116 83L64 115V200H49Z" fill="#FFFFFF"/>
+</g>
+<text x="235" y="158" fill="#1757A6" font-family="Poppins, Montserrat, Arial, sans-serif" font-size="104" font-weight="700" letter-spacing="-5">nesaKost</text>
+</svg>

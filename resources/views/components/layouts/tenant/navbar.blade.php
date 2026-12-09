@@ -2,12 +2,10 @@
     <div class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-6 py-4">
 
         {{-- LOGO --}}
-        <a href="{{ route('guest.home') }}" class="flex shrink-0 items-center gap-2">
-            <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-900 font-bold text-white">
-                n
-            </span>
-            <span class="text-xl font-semibold tracking-tight text-slate-900">
-                nesa<span class="text-blue-900">Kost</span>
+        <a href="{{ route('guest.home') }}" class="flex shrink-0 items-center">
+            <img src="{{ asset('nesakost-logo-icon.svg') }}" alt="NesaKost Logo" class="h-8 w-8 object-contain">
+            <span class="text-xl font-semibold tracking-tight text-slate-900 pt-3">
+                esa<span class="text-blue-900">Kost</span>
             </span>
         </a>
 
@@ -139,7 +137,10 @@
                             </div>
                         </div>
                     </div>
-                    <form action="{{ route('logout') }}" method="POST">
+                    <form action="{{ route('logout') }}" method="POST" data-confirm-modal data-confirm-variant="danger"
+                        data-confirm-title="Konfirmasi keluar"
+                        data-confirm-message="Apakah kamu yakin ingin keluar dari akun nesaKost?"
+                        data-confirm-accept="Ya, keluar">
                         @csrf
                         <button type="submit"
                             class="flex items-center gap-2 rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-600 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600">
@@ -148,7 +149,10 @@
                         </button>
                     </form>
                 @else
-                    <form action="{{ route('logout') }}" method="POST">
+                    <form action="{{ route('logout') }}" method="POST" data-confirm-modal data-confirm-variant="danger"
+                        data-confirm-title="Konfirmasi keluar"
+                        data-confirm-message="Apakah kamu yakin ingin keluar dari akun nesaKost?"
+                        data-confirm-accept="Ya, keluar">
                         @csrf
                         <button type="submit" class="text-sm font-medium text-slate-600 hover:text-red-600">
                             Keluar
@@ -254,7 +258,10 @@
                 @endforeach
 
                 <div class="border-t border-slate-100 pt-4">
-                    <form action="{{ route('logout') }}" method="POST">
+                    <form action="{{ route('logout') }}" method="POST" data-confirm-modal
+                        data-confirm-variant="danger" data-confirm-title="Konfirmasi keluar"
+                        data-confirm-message="Apakah kamu yakin ingin keluar dari akun nesaKost?"
+                        data-confirm-accept="Ya, keluar">
                         @csrf
                         <button type="submit" class="text-sm font-medium text-red-600">
                             Keluar

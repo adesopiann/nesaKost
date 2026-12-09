@@ -5,8 +5,7 @@
     <div class="flex min-h-screen items-center justify-center px-4 py-10">
         <main class="w-full max-w-md">
             <a href="{{ url('/') }}" class="mb-8 inline-flex items-center gap-3">
-                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#1D4E80] text-white"><i
-                        data-feather="grid" class="h-5 w-5"></i></span>
+                <span class="flex h-11 w-11 items-center justify-center "><img src="{{ asset('nesakost-logo-icon.svg') }}" alt=""></span>
                 <span><span class="block text-lg font-bold text-slate-900">nesaKost</span><span
                         class="block text-xs text-slate-500">Platform Pencarian dan Manajemen Kost untuk Mahasiswa UNESA</span></span>
             </a>

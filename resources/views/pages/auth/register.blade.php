@@ -9,10 +9,11 @@
     <div class="flex min-h-screen items-center justify-center px-4 py-10">
         <main class="w-full max-w-2xl">
             <a href="{{ url('/') }}" class="mb-7 inline-flex items-center gap-3">
-                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1D4E80] text-white"><i
-                        data-feather="grid" class="h-5 w-5"></i></span>
+                <span class="flex h-11 w-11 items-center justify-center "><img src="{{ asset('nesakost-logo-icon.svg') }}"
+                        alt=""></span>
                 <span><span class="block text-lg font-bold text-slate-900">nesaKost</span><span
-                        class="block text-xs text-slate-500">Platform Pencarian dan Manajemen Kost untuk Mahasiswa UNESA</span></span>
+                        class="block text-xs text-slate-500">Platform Pencarian dan Manajemen Kost untuk Mahasiswa
+                        UNESA</span></span>
             </a>
 
             <section
@@ -27,7 +28,8 @@
                         <p class="text-xs font-semibold uppercase tracking-wider text-[#315F96]">Pendaftaran
                             {{ $roleLabel }}</p>
                         <h1 class="mt-1 text-2xl font-bold text-slate-900">Buat akun baru</h1>
-                        <p class="mt-1 text-sm text-slate-500">Lengkapi informasi berikut untuk mulai menggunakan nesaKost.</p>
+                        <p class="mt-1 text-sm text-slate-500">Lengkapi informasi berikut untuk mulai menggunakan nesaKost.
+                        </p>
                     </div>
                 </div>
 
@@ -141,7 +143,24 @@
                             @error('password')
                                 <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
                             @enderror
-                            <p class="mt-1 text-xs text-slate-500">Password harus memenuhi seluruh ketentuan berikut:</p><ul data-password-checklist class="mt-2 space-y-1 text-xs text-slate-500"><li data-rule="length" class="flex items-center gap-2"><span data-rule-icon class="inline-flex h-4 w-4 items-center justify-center rounded-full border text-[10px]">○</span><span>Minimal 8 karakter</span></li><li data-rule="uppercase" class="flex items-center gap-2"><span data-rule-icon class="inline-flex h-4 w-4 items-center justify-center rounded-full border text-[10px]">○</span><span>Minimal 1 huruf besar (A–Z)</span></li><li data-rule="lowercase" class="flex items-center gap-2"><span data-rule-icon class="inline-flex h-4 w-4 items-center justify-center rounded-full border text-[10px]">○</span><span>Minimal 1 huruf kecil (a–z)</span></li><li data-rule="number" class="flex items-center gap-2"><span data-rule-icon class="inline-flex h-4 w-4 items-center justify-center rounded-full border text-[10px]">○</span><span>Minimal 1 angka (0–9)</span></li><li data-rule="symbol" class="flex items-center gap-2"><span data-rule-icon class="inline-flex h-4 w-4 items-center justify-center rounded-full border text-[10px]">○</span><span>Minimal 1 simbol / karakter khusus</span></li></ul>
+                            <p class="mt-1 text-xs text-slate-500">Password harus memenuhi seluruh ketentuan berikut:</p>
+                            <ul data-password-checklist class="mt-2 space-y-1 text-xs text-slate-500">
+                                <li data-rule="length" class="flex items-center gap-2"><span data-rule-icon
+                                        class="inline-flex h-4 w-4 items-center justify-center rounded-full border text-[10px]">○</span><span>Minimal
+                                        8 karakter</span></li>
+                                <li data-rule="uppercase" class="flex items-center gap-2"><span data-rule-icon
+                                        class="inline-flex h-4 w-4 items-center justify-center rounded-full border text-[10px]">○</span><span>Minimal
+                                        1 huruf besar (A–Z)</span></li>
+                                <li data-rule="lowercase" class="flex items-center gap-2"><span data-rule-icon
+                                        class="inline-flex h-4 w-4 items-center justify-center rounded-full border text-[10px]">○</span><span>Minimal
+                                        1 huruf kecil (a–z)</span></li>
+                                <li data-rule="number" class="flex items-center gap-2"><span data-rule-icon
+                                        class="inline-flex h-4 w-4 items-center justify-center rounded-full border text-[10px]">○</span><span>Minimal
+                                        1 angka (0–9)</span></li>
+                                <li data-rule="symbol" class="flex items-center gap-2"><span data-rule-icon
+                                        class="inline-flex h-4 w-4 items-center justify-center rounded-full border text-[10px]">○</span><span>Minimal
+                                        1 simbol / karakter khusus</span></li>
+                            </ul>
                         </div>
                         <div><label for="password_confirmation"
                                 class="mb-1.5 block text-sm font-medium text-slate-700">Konfirmasi password</label><input
@@ -160,33 +179,33 @@
             </section>
         </main>
     </div>
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    const passwordInput = document.getElementById('password');
-    const checklist = document.querySelector('[data-password-checklist]');
-    if (!passwordInput || !checklist) return;
-    const updateChecklist = () => {
-        const password = passwordInput.value;
-        const rules = {
-            length: password.length >= 8,
-            uppercase: /[A-Z]/.test(password),
-            lowercase: /[a-z]/.test(password),
-            number: /[0-9]/.test(password),
-            symbol: /[^A-Za-z0-9]/.test(password)
-        };
-        Object.entries(rules).forEach(([key, passed]) => {
-            const item = checklist.querySelector('[data-rule="' + key + '"]');
-            const icon = item.querySelector('[data-rule-icon]');
-            item.classList.toggle('text-emerald-700', passed);
-            item.classList.toggle('text-slate-500', !passed);
-            icon.textContent = passed ? '✓' : '○';
-            icon.classList.toggle('border-emerald-500', passed);
-            icon.classList.toggle('bg-emerald-50', passed);
-            icon.classList.toggle('border-slate-300', !passed);
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const passwordInput = document.getElementById('password');
+            const checklist = document.querySelector('[data-password-checklist]');
+            if (!passwordInput || !checklist) return;
+            const updateChecklist = () => {
+                const password = passwordInput.value;
+                const rules = {
+                    length: password.length >= 8,
+                    uppercase: /[A-Z]/.test(password),
+                    lowercase: /[a-z]/.test(password),
+                    number: /[0-9]/.test(password),
+                    symbol: /[^A-Za-z0-9]/.test(password)
+                };
+                Object.entries(rules).forEach(([key, passed]) => {
+                    const item = checklist.querySelector('[data-rule="' + key + '"]');
+                    const icon = item.querySelector('[data-rule-icon]');
+                    item.classList.toggle('text-emerald-700', passed);
+                    item.classList.toggle('text-slate-500', !passed);
+                    icon.textContent = passed ? '✓' : '○';
+                    icon.classList.toggle('border-emerald-500', passed);
+                    icon.classList.toggle('bg-emerald-50', passed);
+                    icon.classList.toggle('border-slate-300', !passed);
+                });
+            };
+            passwordInput.addEventListener('input', updateChecklist);
+            updateChecklist();
         });
-    };
-    passwordInput.addEventListener('input', updateChecklist);
-    updateChecklist();
-});
-</script>
-\n@endsection
+    </script>
+    \n@endsection

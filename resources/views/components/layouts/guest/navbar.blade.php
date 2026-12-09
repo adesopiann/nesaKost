@@ -2,12 +2,10 @@
     <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
 
         {{-- LOGO --}}
-        <a href="{{ route('guest.home') }}" class="flex shrink-0 items-center gap-2">
-            <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-900 font-bold text-white">
-                n
-            </span>
-            <span class="text-xl font-semibold tracking-tight text-slate-900">
-                nesa<span class="text-blue-900">Kost</span>
+        <a href="{{ route('guest.home') }}" class="flex shrink-0 items-center">
+            <img src="{{ asset('nesakost-logo-icon.svg') }}" alt="NesaKost Logo" class="h-8 w-8 object-contain">
+            <span class="text-xl font-semibold tracking-tight text-slate-900 pt-3">
+                esa<span class="text-blue-900">Kost</span>
             </span>
         </a>
 
